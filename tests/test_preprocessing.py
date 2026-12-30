@@ -1,6 +1,7 @@
 import numpy as np
 import pandas as pd
 import pytest
+from sklearn.exceptions import NotFittedError
 
 from src.preprocessing import CappingTransformer, build_preprocessor
 
@@ -115,6 +116,14 @@ def test_transform_does_not_modify_input_data():
     transformer.transform(new_data)
 
     pd.testing.assert_frame_equal(new_data, new_data_before)
+
+
+def test_transform_before_fit_raises_not_fitted_error():
+    data = pd.DataFrame({"x": [1, 2, 3, 4], "y": [0, 0.5, 3, 5], "z": [-1, 0, 2, 3]})
+    transformer = CappingTransformer(cols=["x", "y"], percentile=0.5)
+
+    with pytest.raises(NotFittedError):
+        transformer.transform(data)
 
 
 def test_build_preprocessor_caps_imputes_and_keeps_col_names():
