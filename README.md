@@ -62,7 +62,10 @@ credit-scoring-model/
 ├── src/
 │   ├── preprocessing.py     # capping transformer and preprocessing pipeline
 │   └── evaluation.py        # cross-validation helper
+├── tests/                   # unit and integration tests for preprocessing
+│   └── test_preprocessing.py
 ├── requirements.txt
+├── pytest.ini               # pytest configuration
 └── README.md
 ```
 
@@ -73,6 +76,7 @@ Tested with Python 3.12.
 1. Install dependencies: `pip install -r requirements.txt` (a virtual environment is recommended).
 2. Download the data as described in [`data/README.md`](data/README.md).
 3. Run the notebooks in order: `01_eda.ipynb`, `02_features.ipynb` (creates `data/processed.parquet`), `03_modeling.ipynb`.
+4. Run the tests: `pytest` (they use small synthetic data, so the dataset is not needed).
 
 On macOS, XGBoost also requires OpenMP: `brew install libomp`.
 
@@ -84,7 +88,6 @@ On macOS, XGBoost also requires OpenMP: `brew install libomp`.
 - The data come from a single public dataset without a time dimension, so the stability of the model over time cannot be checked.
 
 **Future work**
-- Add unit tests for `CappingTransformer`.
 - Move feature engineering to a function and add a `train.py` script that trains and saves the model without notebooks.
 - Serve the model through a REST API (FastAPI) in a Docker container.
 - Calibrate the model's scores so they can be used directly as probability of default.
